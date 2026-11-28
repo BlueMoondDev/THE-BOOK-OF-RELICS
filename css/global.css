@@ -229,3 +229,56 @@ img {
         font-size: 15px;
     }
 }
+
+/* =========================================
+   GLOBAL FORMULARIO DARK THEME
+========================================= */
+
+input,
+textarea,
+select {
+    background-color: #201e1a !important;
+    color: #e8e2d6 !important;
+    border: 1px solid rgba(198, 166, 107, 0.3);
+    border-radius: 6px;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #938b7c !important;
+    opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #c6a66b;
+    box-shadow: 0 0 0 2px rgba(198, 166, 107, 0.12);
+}
+
+/* Opciones de los desplegables */
+select option {
+    background: #201e1a;
+    color: #e8e2d6;
+}
+
+/* Campos deshabilitados */
+input:disabled,
+textarea:disabled,
+select:disabled {
+    background: #171614 !important;
+    color: #777064 !important;
+    cursor: not-allowed;
+}
+
+/* Autocompletado del navegador */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e8e2d6 !important;
+    -webkit-box-shadow: 0 0 0 1000px #201e1a inset !important;
+}
