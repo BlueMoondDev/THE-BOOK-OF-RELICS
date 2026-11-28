@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Book of Relics | Historias</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .story-cover-preview {
+            margin-top: 14px;
+        }
+
+        .story-cover-preview img {
+            display: block;
+            max-width: 320px;
+            max-height: 220px;
+            object-fit: contain;
+            border: 1px solid rgba(198, 166, 107, 0.35);
+            border-radius: 6px;
+        }
+
+        .story-cover-preview small {
+            display: block;
+            margin-top: 8px;
+            color: #938879;
+        }
+
+        .story-upload-help {
+            display: block;
+            margin-top: 7px;
+            color: #938879;
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard">
+
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-symbol">✦</div>
+            <h2>THE BOOK<br>OF RELICS</h2>
+            <span>ARCHIVO PRIVADO</span>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="sidebar-navigation">
+            <span class="sidebar-label">GENERAL</span>
+
+            <a href="./index.html" class="sidebar-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <span class="sidebar-label">BIBLIOTECA</span>
+
+            <a href="./stories.html" class="sidebar-link active">
+                <span>▤</span> Historias
+            </a>
+
+            <a href="./arcs.html" class="sidebar-link">
+                <span>◈</span> Arcos argumentales
+            </a>
+
+            <a href="./chapters.html" class="sidebar-link">
+                <span>▧</span> Capítulos
+            </a>
+
+            <span class="sidebar-label">CONTENIDO</span>
+
+            <a href="./characters.html" class="sidebar-link">
+                <span>♙</span> Personajes
+            </a>
+
+            <a href="./assets.html" class="sidebar-link">
+                <span>✧</span> Recursos
+            </a>
+
+            <a href="./editor.html" class="sidebar-link">
+                <span>✎</span> Editor narrativo
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="./settings.html" class="sidebar-link">
+                <span>⚙</span> Configuración
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>✦</span>
+            <p>Un archivo de historias<br>que no deberían existir.</p>
+            <small>THE BOOK OF RELICS · 2026</small>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <span class="topbar-location">ARCHIVO / BIBLIOTECA</span>
+                <h1>Historias</h1>
+            </div>
+
+            <div class="admin-user">
+                <span class="user-status"></span>
+                <span>ADMINISTRADOR</span>
+            </div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <span class="section-eyebrow">REGISTRO DE RELATOS</span>
+            <h2>El archivo de historias.</h2>
+            <p>
+                Administra los relatos que forman parte de
+                The Book of Relics. Cada historia es el comienzo
+                de un nuevo universo.
+            </p>
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">BIBLIOTECA PRIVADA</span>
+                    <h2>Historias registradas</h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="new-story-button"
+                    class="archive-button"
+                >
+                    + Nueva historia
+                </button>
+            </div>
+
+            <div id="story-message" class="story-message"></div>
+
+            <div id="story-list" class="story-list">
+                <p class="empty-message">Consultando los registros...</p>
+            </div>
+
+        </section>
+
+        <section
+            id="story-form-section"
+            class="story-form-section"
+            hidden
+        >
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">NUEVO REGISTRO</span>
+                    <h2 id="story-form-title">Inscribir una historia</h2>
+                </div>
+            </div>
+
+            <form id="story-form">
+
+                <input type="hidden" id="story-id">
+                <input type="hidden" id="story-current-cover">
+
+                <div class="story-form-grid">
+
+                    <div class="story-field">
+                        <label for="story-title">Título de la historia</label>
+                        <input
+                            type="text"
+                            id="story-title"
+                            placeholder="Ej. The Book of Relics"
+                            required
+                        >
+                    </div>
+
+                    <div class="story-field">
+                        <label for="story-status">Estado</label>
+                        <select id="story-status">
+                            <option value="draft">Borrador</option>
+                            <option value="published">Publicada</option>
+                            <option value="archived">Archivada</option>
+                        </select>
+                    </div>
+
+                    <div class="story-field full-width">
+                        <label for="story-description">Descripción</label>
+                        <textarea
+                            id="story-description"
+                            rows="5"
+                            placeholder="Describe brevemente esta historia..."
+                        ></textarea>
+                    </div>
+
+                    <div class="story-field full-width">
+                        <label for="story-cover">Portada de la historia</label>
+
+                        <input
+                            type="file"
+                            id="story-cover"
+                            accept="image/png,image/jpeg,image/webp,image/gif"
+                        >
+
+                        <small class="story-upload-help">
+                            PNG, JPG, WEBP o GIF. Máximo 50 MB.
+                            Si no seleccionas una imagen al editar,
+                            se conservará la portada actual.
+                        </small>
+
+                        <div
+                            id="story-cover-preview"
+                            class="story-cover-preview"
+                        ></div>
+                    </div>
+
+                </div>
+
+                <div class="story-form-actions">
+
+                    <button
+                        type="button"
+                        id="cancel-story-button"
+                        class="archive-button secondary"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="save-story-button"
+                        class="archive-button"
+                    >
+                        Guardar historia
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="admin-footer">
+            THE BOOK OF RELICS · ARCHIVO PRIVADO
+        </footer>
+
+    </main>
+
+    <script type="module" src="../js/admin/stories.js"></script>
+
+</body>
+</html>

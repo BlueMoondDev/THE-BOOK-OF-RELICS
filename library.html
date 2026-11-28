@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Book of Relics | Biblioteca</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/library.css">
+</head>
+
+<body class="library-page">
+
+    <header class="public-header">
+        <a href="index.html" class="public-brand">
+            <span class="brand-symbol">✦</span>
+            <span>THE BOOK OF RELICS</span>
+        </a>
+
+        <nav class="public-navigation">
+            <a href="index.html">Inicio</a>
+            <a href="library.html" class="active">Biblioteca</a>
+            <a href="index.html#about">Acerca de</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="library-counter" id="library-counter">
+                0 REGISTROS
+            </span>
+        </div>
+    </header>
+
+    <main class="library-container">
+
+        <section class="library-hero">
+            <span class="section-eyebrow">ARCHIVO CENTRAL</span>
+
+            <h1>La Biblioteca</h1>
+
+            <p>
+                Cada historia conserva un fragmento de un mundo olvidado.
+                Explora los registros y descubre los relatos que aguardan
+                entre las páginas de este archivo.
+            </p>
+
+            <div class="library-divider">
+                <span>✦</span>
+            </div>
+        </section>
+
+        <section class="library-controls">
+
+            <div class="library-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="library-search"
+                    placeholder="Buscar una historia..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="library-filters">
+                <button class="filter-button active" data-filter="all">
+                    Todas
+                </button>
+
+                <button class="filter-button" data-filter="published">
+                    Publicadas
+                </button>
+            </div>
+
+        </section>
+
+        <section class="library-content">
+
+            <div class="library-grid" id="library-grid">
+
+                <div class="library-loading">
+                    Consultando los archivos...
+                </div>
+
+            </div>
+
+            <div class="library-empty hidden" id="library-empty">
+                <span class="empty-symbol">✧</span>
+                <h2>No se encontraron registros</h2>
+                <p>Prueba con otro término de búsqueda.</p>
+            </div>
+
+            <div class="library-error hidden" id="library-error">
+                No se ha podido cargar la biblioteca.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="public-footer">
+        <div class="footer-brand">THE BOOK OF RELICS</div>
+        <p>Un archivo de historias, recuerdos y mundos olvidados.</p>
+        <span>© 2026 · THE BOOK OF RELICS</span>
+    </footer>
+
+    <script type="module" src="js/public/library.js"></script>
+
+</body>
+</html>

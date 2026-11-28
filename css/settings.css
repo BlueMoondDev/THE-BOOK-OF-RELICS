@@ -1,0 +1,99 @@
+
+/* =========================================
+   THE BOOK OF RELICS
+   CONFIGURACIÓN — DARK FANTASY
+========================================= */
+
+.settings-section {
+    margin-top: 42px;
+}
+
+.settings-card {
+    padding: 30px;
+    background: linear-gradient(145deg, #29251f, #211f1c);
+    border: 1px solid rgba(198, 166, 107, 0.2);
+    border-radius: 5px;
+}
+
+.settings-card .story-form-grid {
+    gap: 25px;
+}
+
+.settings-card .story-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.settings-card .story-field label {
+    color: #c6a66b;
+    font-size: 13px;
+}
+
+.settings-card .story-field input,
+.settings-card .story-field select,
+.settings-card .story-field textarea {
+    width: 100%;
+    padding: 13px;
+    background: #171716;
+    border: 1px solid rgba(198, 166, 107, 0.25);
+    border-radius: 3px;
+    color: #ded4c1;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-card .story-field input:focus,
+.settings-card .story-field select:focus,
+.settings-card .story-field textarea:focus {
+    border-color: #c6a66b;
+    box-shadow: 0 0 0 2px rgba(198, 166, 107, 0.08);
+}
+
+.settings-card .story-field textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.7;
+}
+
+.settings-card .story-field select {
+    cursor: pointer;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--archive-border);
+}
+
+#settings-message:empty {
+    display: none;
+}
+
+#settings-message.success {
+    color: #a9c99c;
+}
+
+#settings-message.error {
+    color: #d58c83;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .settings-card {
+        padding: 20px;
+    }
+
+    .settings-actions {
+        justify-content: stretch;
+    }
+
+    .settings-actions button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Book of Relics | Studio</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/editor.css">
+</head>
+
+<body class="admin-dashboard studio-body">
+
+
+<aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-symbol">✦</div>
+        <h2>THE BOOK<br>OF RELICS</h2>
+        <span>ARCHIVO PRIVADO</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <nav class="sidebar-navigation">
+        <span class="sidebar-label">GENERAL</span>
+
+        <a href="./index.html" class="sidebar-link">
+            <span>⌂</span> Dashboard
+        </a>
+
+        <span class="sidebar-label">BIBLIOTECA</span>
+
+        <a href="./stories.html" class="sidebar-link">
+            <span>▤</span> Historias
+        </a>
+
+        <a href="./arcs.html" class="sidebar-link">
+            <span>◈</span> Arcos argumentales
+        </a>
+
+        <a href="./chapters.html" class="sidebar-link">
+            <span>▧</span> Capítulos
+        </a>
+
+        <span class="sidebar-label">CONTENIDO</span>
+
+        <a href="./characters.html" class="sidebar-link">
+            <span>♙</span> Personajes
+        </a>
+
+        <a href="./assets.html" class="sidebar-link">
+            <span>✧</span> Recursos
+        </a>
+
+        <a href="./editor.html" class="sidebar-link active">
+            <span>✎</span> Editor narrativo
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="./settings.html" class="sidebar-link">
+            <span>⚙</span> Configuración
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span>✦</span>
+        <p>Un archivo de historias<br>que no deberían existir.</p>
+        <small>THE BOOK OF RELICS · 2026</small>
+    </div>
+
+</aside>
+
+
+    <main class="admin-main studio-main">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="studio-topbar">
+            <div class="studio-heading">
+                <span class="admin-breadcrumb">ARCHIVO / CREACIÓN NARRATIVA</span>
+                <h1>Studio Editor</h1>
+                <p>Construye, organiza y dirige tus historias.</p>
+            </div>
+
+            <div class="studio-actions">
+                <span id="editor-save-status" class="editor-save-status">
+                    Sin cambios
+                </span>
+
+                <button type="button" class="archive-button secondary"
+                    id="preview-button">
+                    ▶ Previsualizar
+                </button>
+
+                <button type="button" class="archive-button"
+                    id="save-scene-button">
+                    Guardar escena
+                </button>
+            </div>
+        </header>
+
+        <!-- SELECTOR DE HISTORIA -->
+
+        <section class="studio-project-bar panel">
+            <div class="studio-project-label">
+                <span>PROYECTO ACTUAL</span>
+                <strong>The Book of Relics</strong>
+            </div>
+
+            <div class="editor-select-grid">
+                <div class="form-group">
+                    <label for="editor-story">Historia</label>
+                    <select id="editor-story">
+                        <option value="">Selecciona una historia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editor-arc">Arco argumental</label>
+                    <select id="editor-arc" disabled>
+                        <option value="">Selecciona un arco</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editor-chapter">Capítulo</label>
+                    <select id="editor-chapter" disabled>
+                        <option value="">Selecciona un capítulo</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESPACIO DE TRABAJO -->
+
+        <section class="studio-workspace">
+
+            <!-- PANEL DE ESCENAS -->
+
+            <aside class="studio-panel studio-scene-panel">
+                <div class="studio-panel-heading">
+                    <div>
+                        <span class="studio-eyebrow">ORGANIZACIÓN</span>
+                        <h2>Escenas</h2>
+                    </div>
+
+                    <button type="button" id="new-scene-button"
+                        class="studio-icon-button" title="Nueva escena">
+                        +
+                    </button>
+                </div>
+
+                <div id="editor-scene-list" class="editor-scene-list">
+                    <div class="editor-empty">
+                        <span>✧</span>
+                        <p>Selecciona un capítulo.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ZONA CENTRAL -->
+
+            <section class="studio-center">
+
+                <div class="studio-canvas-panel">
+
+                    <div class="studio-canvas-toolbar">
+                        <div>
+                            <span class="studio-eyebrow">ESCENA ACTUAL</span>
+                            <h2 id="editor-current-scene">Nueva escena</h2>
+                        </div>
+
+                        <span class="studio-canvas-resolution">
+                            VISTA DE EDICIÓN
+                        </span>
+                    </div>
+
+                    <div class="studio-canvas">
+                        <div class="studio-canvas-background">
+                            <div class="studio-canvas-placeholder">
+                                <span>✧</span>
+                                <h3>Tu historia comienza aquí</h3>
+                                <p>Añade un fondo para construir el escenario.</p>
+                            </div>
+                        </div>
+
+                        <div class="studio-dialogue-preview">
+                            <span class="studio-preview-speaker">
+                                PREVISUALIZACIÓN
+                            </span>
+                            <p>El texto de tus diálogos aparecerá aquí.</p>
+                        </div>
+                    </div>
+
+                    <div class="studio-canvas-footer">
+                        <span>THE BOOK OF RELICS ENGINE</span>
+                        <span>EDITOR DE ESCENAS</span>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO Y BLOQUES -->
+
+                <section class="studio-content-panel panel">
+                    <form id="scene-form">
+
+                        <input type="hidden" id="scene-id">
+
+                        <div class="studio-scene-title">
+                            <div>
+                                <span class="studio-eyebrow">IDENTIDAD DE ESCENA</span>
+                                <h3>Información narrativa</h3>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scene-title">Título</label>
+                                <input type="text" id="scene-title"
+                                    placeholder="Ej. El comienzo del viaje"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="studio-block-heading">
+                            <div>
+                                <span class="studio-eyebrow">CONSTRUCCIÓN</span>
+                                <h3>Secuencia narrativa</h3>
+                                <p>Organiza los elementos que componen la escena.</p>
+                            </div>
+
+                            <button type="button" id="add-block-button"
+                                class="archive-button secondary">
+                                + Añadir elemento
+                            </button>
+                        </div>
+
+                        <div id="editor-block-list" class="editor-block-list">
+                            <div class="editor-empty">
+                                <span>◈</span>
+                                <p>Esta escena todavía no tiene contenido.</p>
+                            </div>
+                        </div>
+
+                    </form>
+                </section>
+
+            </section>
+
+            <!-- INSPECTOR -->
+
+            <aside class="studio-panel studio-inspector">
+                <div class="studio-panel-heading">
+                    <div>
+                        <span class="studio-eyebrow">CONFIGURACIÓN</span>
+                        <h2>Inspector</h2>
+                    </div>
+                </div>
+
+                <div id="editor-properties-content">
+                    <div class="editor-empty">
+                        <span>◈</span>
+                        <p>Selecciona un elemento para editar sus propiedades.</p>
+                    </div>
+                </div>
+            </aside>
+
+        </section>
+
+        <!-- LÍNEA TEMPORAL -->
+
+        <section class="studio-timeline panel">
+            <div class="studio-panel-heading">
+                <div>
+                    <span class="studio-eyebrow">SECUENCIACIÓN</span>
+                    <h2>Línea temporal</h2>
+                    <p>Orden de reproducción de los elementos.</p>
+                </div>
+
+                <span class="studio-timeline-label">TIMELINE</span>
+            </div>
+
+            <div id="editor-timeline" class="studio-timeline-content">
+                <div class="editor-empty">
+                    <span>◷</span>
+                    <p>Los elementos de la escena aparecerán aquí.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA PREVIA FUNCIONAL DEL MOTOR ACTUAL -->
+
+        <section class="editor-preview panel" id="editor-preview">
+            <div class="studio-panel-heading">
+                <div>
+                    <span class="studio-eyebrow">RENDERIZADO</span>
+                    <h2>Previsualización</h2>
+                </div>
+            </div>
+
+            <div id="editor-preview-content">
+                <div class="editor-empty">
+                    <span>◈</span>
+                    <p>La previsualización aparecerá aquí.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/admin/editor.js"></script>
+
+</body>
+</html>

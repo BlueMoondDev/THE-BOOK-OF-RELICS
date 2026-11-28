@@ -1,0 +1,544 @@
+
+/* =========================================
+   THE BOOK OF RELICS
+   VISUAL NOVEL READER
+========================================= */
+
+:root {
+    --reader-bg: #11100e;
+    --reader-panel: rgba(25, 23, 19, 0.94);
+    --reader-gold: #c6a66b;
+    --reader-gold-light: #e2c991;
+    --reader-gold-dark: #806b45;
+    --reader-text: #e8e1d4;
+    --reader-muted: #a69b88;
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+body.reader-page {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--reader-bg);
+    color: var(--reader-text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* MAIN */
+
+.reader {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    min-height: 450px;
+    background: var(--reader-bg);
+}
+
+/* =========================================
+   STAGE
+========================================= */
+
+.reader-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #343027 0%,
+            #1b1915 65%,
+            #100f0d 100%
+        );
+}
+
+/* BACKGROUND */
+
+.reader-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transition:
+        opacity 0.7s ease,
+        filter 0.7s ease;
+}
+
+.reader-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.12),
+            transparent 35%,
+            rgba(0, 0, 0, 0.3)
+        );
+}
+
+/* CHARACTERS */
+
+.reader-characters {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.reader-character {
+    position: absolute;
+    bottom: 0;
+
+    width: auto;
+    height: 88%;
+    max-width: 55%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    transform: translateX(-50%);
+    transform-origin: center bottom;
+
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+.reader-character.hidden {
+    opacity: 0;
+}
+
+/* =========================================
+   CHAPTER INTRO
+========================================= */
+
+.reader-chapter-intro {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: rgba(10, 9, 8, 0.82);
+    text-align: center;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.reader-chapter-intro span {
+    color: var(--reader-gold);
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.reader-chapter-intro h1 {
+    max-width: 900px;
+    margin: 25px 0;
+
+    color: var(--reader-gold-light);
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: normal;
+    letter-spacing: 2px;
+
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.reader-chapter-intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =========================================
+   DIALOGUE BOX
+========================================= */
+
+.reader-dialogue {
+    position: absolute;
+    left: 50%;
+    bottom: 35px;
+    z-index: 4;
+
+    width: min(1100px, calc(100% - 60px));
+    min-height: 145px;
+
+    padding: 30px 38px 35px;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(35, 31, 25, 0.97),
+            rgba(19, 18, 15, 0.97)
+        );
+
+    border: 1px solid rgba(198, 166, 107, 0.65);
+    border-radius: 3px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 30px rgba(198, 166, 107, 0.035);
+}
+
+.reader-dialogue::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+
+    border: 1px solid rgba(198, 166, 107, 0.16);
+    pointer-events: none;
+}
+
+.dialogue-name {
+    position: absolute;
+    top: -17px;
+    left: 28px;
+
+    min-width: 120px;
+    padding: 7px 22px;
+
+    background: #282219;
+    border: 1px solid var(--reader-gold-dark);
+
+    color: var(--reader-gold-light);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.dialogue-text {
+    position: relative;
+    z-index: 1;
+
+    color: var(--reader-text);
+    font-size: clamp(15px, 1.5vw, 19px);
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.dialogue-indicator {
+    position: absolute;
+    right: 20px;
+    bottom: 12px;
+
+    color: var(--reader-gold);
+    font-size: 12px;
+
+    animation: reader-indicator 1.2s infinite;
+}
+
+@keyframes reader-indicator {
+    0%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(4px);
+    }
+}
+
+/* =========================================
+   NARRATION
+========================================= */
+
+.reader-narration {
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    z-index: 4;
+
+    width: min(950px, calc(100% - 60px));
+
+    padding: 30px 40px;
+
+    transform: translateX(-50%);
+
+    background: rgba(13, 12, 10, 0.88);
+    border-top: 1px solid var(--reader-gold-dark);
+    border-bottom: 1px solid var(--reader-gold-dark);
+
+    text-align: center;
+}
+
+.reader-narration p {
+    margin: 0;
+
+    color: #d7cdbb;
+    font-size: clamp(15px, 1.4vw, 18px);
+    font-style: italic;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.reader-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--reader-bg);
+
+    color: var(--reader-gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.reader-controls {
+    position: relative;
+    z-index: 8;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 75px;
+    padding: 12px 35px;
+
+    background: #191714;
+    border-top: 1px solid rgba(198, 166, 107, 0.3);
+}
+
+.reader-exit {
+    color: var(--reader-muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.reader-exit:hover {
+    color: var(--reader-gold-light);
+}
+
+/* PROGRESS */
+
+.reader-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    width: min(300px, 35%);
+}
+
+.reader-progress span {
+    color: var(--reader-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.progress-track {
+    width: 100%;
+    height: 3px;
+
+    overflow: hidden;
+
+    background: #39342b;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: var(--reader-gold);
+
+    transition: width 0.3s ease;
+}
+
+/* BUTTONS */
+
+.reader-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reader-buttons button {
+    min-width: 42px;
+    height: 38px;
+
+    padding: 0 12px;
+
+    background: #25221c;
+    border: 1px solid rgba(198, 166, 107, 0.35);
+    border-radius: 2px;
+
+    color: var(--reader-gold-light);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.reader-buttons button:hover {
+    background: #393124;
+    border-color: var(--reader-gold);
+}
+
+.reader-buttons button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   UTILITIES
+========================================= */
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .reader-controls {
+        min-height: 65px;
+        padding: 10px 14px;
+    }
+
+    .reader-dialogue {
+        bottom: 15px;
+        width: calc(100% - 24px);
+        min-height: 125px;
+        padding: 25px 20px 30px;
+    }
+
+    .dialogue-name {
+        left: 15px;
+        font-size: 11px;
+    }
+
+    .reader-narration {
+        bottom: 20px;
+        width: calc(100% - 24px);
+        padding: 22px;
+    }
+
+    .reader-character {
+        height: 75%;
+        max-width: 75%;
+    }
+
+    .reader-progress {
+        width: 25%;
+    }
+
+    .reader-buttons {
+        gap: 5px;
+    }
+
+    .reader-buttons button {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 7px;
+    }
+
+    .reader-exit {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .reader-progress {
+        display: none;
+    }
+
+    .reader-controls {
+        justify-content: space-between;
+    }
+
+}
+/* FINAL DEL CAPÍTULO */
+
+.reader-end-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.reader-end-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 24px;
+
+    border: 1px solid var(--reader-gold);
+    background: rgba(198, 166, 107, 0.12);
+
+    color: var(--reader-gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.reader-end-button:hover {
+    background: var(--reader-gold);
+    color: #171410;
+}
+
+.reader-end-button.secondary {
+    border-color: rgba(198, 166, 107, 0.35);
+    color: var(--reader-muted);
+}
+
+.reader-end-button.secondary:hover {
+    background: rgba(198, 166, 107, 0.15);
+    color: var(--reader-gold-light);
+}

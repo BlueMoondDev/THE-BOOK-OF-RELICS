@@ -1,0 +1,928 @@
+
+/* =====================================
+   THE BOOK OF RELICS
+   ADMIN LOGIN
+===================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(ellipse at center, #302a22 0%, #171716 70%);
+    color: #ded4c1;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 40px;
+    text-align: center;
+    background: rgba(32, 30, 26, 0.94);
+    border: 1px solid rgba(198, 166, 107, 0.35);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+.login-emblem {
+    color: #c6a66b;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.login-subtitle {
+    color: #a48a5c;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.login-container h1 {
+    color: #d7bd88;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.login-divider {
+    color: #c6a66b;
+    margin: 25px 0;
+}
+
+.login-description {
+    color: #aaa092;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #c6a66b;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    background: #211f1b;
+    border: 1px solid #494033;
+    color: #ded4c1;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #c6a66b;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: #80643b;
+    color: #f0e5d1;
+    border: 1px solid #b3945c;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.login-container button:hover {
+    background: #a1814b;
+}
+
+.login-container button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.login-error {
+    color: #d77b72;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.login-container footer {
+    margin-top: 35px;
+    color: #746b5c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   THE BOOK OF RELICS
+   ADMIN DASHBOARD — DARK FANTASY
+========================================= */
+
+:root {
+    --archive-bg: #171716;
+    --archive-sidebar: #1d1b19;
+    --archive-surface: #24211e;
+    --archive-surface-light: #2d2924;
+    --archive-gold: #c6a66b;
+    --archive-gold-muted: #8d754d;
+    --archive-text: #ded4c1;
+    --archive-muted: #938879;
+    --archive-border: rgba(198, 166, 107, 0.18);
+}
+
+/* BASE */
+
+.admin-dashboard {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 75% 15%, rgba(93, 67, 43, 0.12), transparent 45%),
+        var(--archive-bg);
+    color: var(--archive-text);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.admin-dashboard * {
+    box-sizing: border-box;
+}
+
+.admin-dashboard a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 265px;
+    min-height: 100vh;
+    padding: 32px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    background: var(--archive-sidebar);
+    border-right: 1px solid var(--archive-border);
+    z-index: 100;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 10px 0 25px;
+}
+
+.brand-symbol {
+    color: var(--archive-gold);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.sidebar-brand h2 {
+    color: var(--archive-gold);
+    font-size: 19px;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    font-weight: normal;
+    margin: 0;
+}
+
+.sidebar-brand > span {
+    display: block;
+    margin-top: 12px;
+    color: var(--archive-muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--archive-border);
+    margin: 12px 0 25px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-label {
+    color: var(--archive-muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin: 15px 0 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #b7ad9e;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar-link > span {
+    width: 20px;
+    color: var(--archive-gold-muted);
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-link:hover {
+    background: rgba(198, 166, 107, 0.07);
+    color: var(--archive-gold);
+}
+
+.sidebar-link.active {
+    background: rgba(198, 166, 107, 0.11);
+    border-color: var(--archive-border);
+    color: var(--archive-gold);
+}
+
+.sidebar-link.active > span {
+    color: var(--archive-gold);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    text-align: center;
+    border-top: 1px solid var(--archive-border);
+}
+
+.sidebar-footer > span {
+    color: var(--archive-gold);
+    font-size: 20px;
+}
+
+.sidebar-footer p {
+    color: var(--archive-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sidebar-footer small {
+    color: #675e52;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* MAIN CONTENT */
+
+.admin-main {
+    margin-left: 265px;
+    min-height: 100vh;
+    padding: 0 55px 35px;
+}
+
+.admin-topbar {
+    min-height: 105px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--archive-border);
+}
+
+.topbar-location,
+.section-eyebrow {
+    color: var(--archive-gold-muted);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.admin-topbar h1 {
+    margin: 8px 0 0;
+    color: var(--archive-text);
+    font-size: 26px;
+    font-weight: normal;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--archive-muted);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.user-status {
+    width: 7px;
+    height: 7px;
+    background: #8a9b70;
+    border-radius: 50%;
+    box-shadow: 0 0 9px rgba(138, 155, 112, 0.5);
+}
+
+/* WELCOME */
+
+.dashboard-welcome {
+    padding: 55px 0 45px;
+    border-bottom: 1px solid var(--archive-border);
+}
+
+.dashboard-welcome h2 {
+    margin: 15px 0;
+    color: var(--archive-gold);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: normal;
+}
+
+.dashboard-welcome p {
+    max-width: 570px;
+    color: var(--archive-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* SECTIONS */
+
+.dashboard-section {
+    margin-top: 42px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin: 9px 0 0;
+    color: var(--archive-text);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+/* STATISTICS */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    padding: 24px 20px;
+    min-height: 145px;
+    background: linear-gradient(145deg, #29251f, #211f1c);
+    border: 1px solid var(--archive-border);
+    border-radius: 5px;
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--archive-gold-muted);
+    transform: translateY(-3px);
+}
+
+.stat-card > span {
+    display: block;
+    color: var(--archive-muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.stat-card strong {
+    display: block;
+    margin: 17px 0 8px;
+    color: var(--archive-gold);
+    font-size: 34px;
+    font-weight: normal;
+}
+
+.stat-card small {
+    color: #82796d;
+    font-size: 12px;
+}
+
+/* QUICK ACTIONS */
+
+.dashboard-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.action-card {
+    display: block;
+    padding: 25px 22px;
+    background: var(--archive-surface);
+    border: 1px solid var(--archive-border);
+    border-radius: 5px;
+    transition: 0.25s ease;
+}
+
+.action-card:hover {
+    background: var(--archive-surface-light);
+    border-color: var(--archive-gold-muted);
+    transform: translateY(-3px);
+}
+
+.action-card > span {
+    color: var(--archive-gold);
+    font-size: 25px;
+}
+
+.action-card h3 {
+    margin: 17px 0 8px;
+    color: var(--archive-text);
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.action-card p {
+    margin: 0;
+    color: var(--archive-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.admin-footer {
+    margin-top: 65px;
+    padding-top: 20px;
+    border-top: 1px solid var(--archive-border);
+    color: #675e52;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .admin-main {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        padding: 0 20px 30px;
+    }
+
+    .dashboard-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-user {
+        display: none;
+    }
+}
+
+/* =========================================
+   STORY MANAGEMENT
+========================================= */
+
+.archive-button {
+    padding: 11px 18px;
+    background: #8d754d;
+    border: 1px solid #c6a66b;
+    border-radius: 3px;
+    color: #171716;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.archive-button:hover {
+    background: #c6a66b;
+}
+
+.archive-button.secondary {
+    background: transparent;
+    color: #c6a66b;
+}
+
+.archive-button.secondary:hover {
+    background: rgba(198, 166, 107, 0.12);
+}
+
+.archive-button.danger {
+    background: transparent;
+    border-color: #713b38;
+    color: #bd7770;
+}
+
+.archive-button.danger:hover {
+    background: rgba(113, 59, 56, 0.2);
+}
+
+.story-message {
+    margin-bottom: 15px;
+    color: #c6a66b;
+    font-size: 13px;
+}
+
+.story-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+.story-card {
+    overflow: hidden;
+    background: #24211e;
+    border: 1px solid rgba(198, 166, 107, 0.2);
+    border-radius: 5px;
+    transition: 0.25s ease;
+}
+
+.story-card:hover {
+    border-color: #8d754d;
+    transform: translateY(-3px);
+}
+
+.story-card-cover {
+    height: 190px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #393127, #171716);
+}
+
+.story-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.story-card:hover .story-card-cover img {
+    transform: scale(1.04);
+}
+
+.story-card-cover.cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8d754d;
+    font-size: 45px;
+}
+
+.story-card-info {
+    padding: 20px 20px 12px;
+}
+
+.story-card-info h3 {
+    margin: 0 0 10px;
+    color: #c6a66b;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.story-card-info p {
+    min-height: 42px;
+    color: #938879;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.story-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border: 1px solid rgba(198, 166, 107, 0.25);
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.status-draft {
+    color: #c6a66b;
+}
+
+.status-published {
+    color: #91aa7b;
+    border-color: rgba(145, 170, 123, 0.3);
+}
+
+.status-archived {
+    color: #bd7770;
+    border-color: rgba(189, 119, 112, 0.3);
+}
+
+.story-card-actions {
+    display: flex;
+    gap: 9px;
+    padding: 12px 20px 20px;
+}
+
+.empty-message {
+    color: #938879;
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+/* FORMULARIO */
+
+.story-form-section {
+    margin-top: 45px;
+    padding: 30px;
+    background: #24211e;
+    border: 1px solid rgba(198, 166, 107, 0.2);
+    border-radius: 5px;
+}
+
+.story-form-section[hidden] {
+    display: none;
+}
+
+.story-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.story-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.story-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.story-field label {
+    color: #c6a66b;
+    font-size: 13px;
+}
+
+.story-field input,
+.story-field select,
+.story-field textarea {
+    width: 100%;
+    padding: 12px;
+    background: #171716;
+    border: 1px solid rgba(198, 166, 107, 0.2);
+    border-radius: 3px;
+    color: #ded4c1;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.story-field input:focus,
+.story-field select:focus,
+.story-field textarea:focus {
+    outline: none;
+    border-color: #c6a66b;
+}
+
+.story-field textarea {
+    resize: vertical;
+}
+
+.story-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .story-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-field.full-width {
+        grid-column: auto;
+    }
+}
+
+/* =====================================
+   PERSONAJES
+===================================== */
+
+#character-stories {
+    width: 100%;
+    min-height: 155px;
+    padding: 10px 12px;
+
+    background: #191816;
+    color: #ded4c1;
+
+    border: 1px solid rgba(198, 166, 107, 0.35);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#character-stories:focus {
+    border-color: #c6a66b;
+    box-shadow: 0 0 0 2px rgba(198, 166, 107, 0.12);
+}
+
+#character-stories option {
+    padding: 10px;
+    background: #191816;
+    color: #ded4c1;
+}
+
+#character-stories option:checked {
+    background: #6d5835;
+    color: #fff1d2;
+}
+
+.story-field small {
+    display: block;
+    margin-top: 9px;
+    color: #938879;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Campos a ancho completo */
+
+.story-field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Retratos de personajes */
+
+.story-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.story-card-cover {
+    overflow: hidden;
+}
+
+/* Mensajes del archivo */
+
+#character-message {
+    margin-bottom: 15px;
+}
+
+#character-message:empty {
+    display: none;
+}
+
+#character-message.success {
+    color: #a9c99c;
+}
+
+#character-message.error {
+    color: #d58c83;
+}
+
+/* Formulario */
+
+#character-form-section {
+    margin-top: 25px;
+}
+
+#character-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* =========================================
+   SIDEBAR — THE BOOK OF RELICS
+   Compatibilidad con el menú del Studio
+========================================= */
+
+.admin-brand {
+    text-align: center;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid var(--archive-border);
+    margin-bottom: 25px;
+}
+
+.admin-brand .brand-symbol {
+    display: block;
+    color: var(--archive-gold);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.admin-brand h2 {
+    color: var(--archive-gold);
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    font-weight: normal;
+    margin: 0;
+}
+
+.admin-brand div > span {
+    display: block;
+    margin-top: 9px;
+    color: var(--archive-muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* Navegación */
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #b7ad9e;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.admin-nav a > span {
+    width: 20px;
+    color: var(--archive-gold-muted);
+    text-align: center;
+    font-size: 17px;
+}
+
+.admin-nav a:hover {
+    background: rgba(198, 166, 107, 0.07);
+    color: var(--archive-gold);
+    border-color: var(--archive-border);
+}
+
+.admin-nav a.active {
+    background: rgba(198, 166, 107, 0.11);
+    border-color: var(--archive-border);
+    color: var(--archive-gold);
+}
+
+.admin-nav a.active > span {
+    color: var(--archive-gold);
+}
+
+/* Pie del menú */
+
+.admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    text-align: center;
+    border-top: 1px solid var(--archive-border);
+}
+
+.admin-sidebar-footer > span {
+    display: block;
+    color: var(--archive-gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.admin-sidebar-footer small {
+    display: block;
+    margin-top: 9px;
+    color: #675e52;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}

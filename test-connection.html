@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>The Book of Relics</title>
+</head>
+<body>
+
+    <h1>The Book of Relics</h1>
+
+    <p id="connection-status">
+        Comprobando conexión...
+    </p>
+
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        async function testConnection() {
+            const status = document.getElementById('connection-status');
+
+            try {
+                const { data, error } = await supabase.auth.getSession();
+
+                if (error) throw error;
+
+                status.textContent =
+                    'Supabase inicializado correctamente.';
+
+            } catch (error) {
+                console.error('Error:', error);
+                status.textContent =
+                    'Error al conectar con Supabase.';
+            }
+        }
+
+        testConnection();
+    </script>
+
+</body>
+</html>

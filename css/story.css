@@ -1,0 +1,914 @@
+
+/* =========================================
+   THE BOOK OF RELICS
+   STORY PAGE — DARK ARCHIVE
+========================================= */
+
+.story-page {
+    --story-bg: #171614;
+    --story-bg-soft: #201e1a;
+    --story-surface: #26231e;
+    --story-surface-light: #302b23;
+
+    --story-gold: #c6a66b;
+    --story-gold-light: #dfc58e;
+    --story-gold-muted: #88734e;
+
+    --story-text: #e5dfd2;
+    --story-muted: #a59c8b;
+
+    --story-border: rgba(198, 166, 107, 0.2);
+
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: var(--story-bg);
+    color: var(--story-text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.story-page *,
+.story-page *::before,
+.story-page *::after {
+    box-sizing: border-box;
+}
+
+.story-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.story-page button {
+    font-family: inherit;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.story-page .site-header {
+    position: relative;
+    z-index: 10;
+
+    min-height: 85px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    background: #171614;
+    border-bottom: 1px solid var(--story-border);
+}
+
+.story-page .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--story-gold-light);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    font-weight: normal;
+}
+
+.story-page .logo-icon {
+    color: var(--story-gold);
+    font-size: 29px;
+}
+
+.story-page .main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.story-page .main-navigation a {
+    position: relative;
+
+    color: var(--story-muted);
+    font-size: 13px;
+
+    transition: color 0.25s ease;
+}
+
+.story-page .main-navigation a:hover {
+    color: var(--story-gold-light);
+}
+
+.story-page .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.story-page .theme-toggle {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--story-border);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--story-gold);
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.story-page .theme-toggle:hover {
+    background: var(--story-gold);
+    color: var(--story-bg);
+    transform: rotate(25deg);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.story-container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 35px 0 100px;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.story-navigation {
+    margin-bottom: 30px;
+}
+
+.back-to-library {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--story-muted);
+    font-size: 13px;
+
+    transition: all 0.25s ease;
+}
+
+.back-to-library:hover {
+    color: var(--story-gold-light);
+    transform: translateX(-4px);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.story-hero {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    align-items: center;
+    gap: 65px;
+
+    min-height: 460px;
+    padding: 55px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            rgba(198, 166, 107, 0.09),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #29251f,
+            #201e1a
+        );
+
+    border: 1px solid var(--story-border);
+    border-radius: 5px;
+
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.25);
+}
+
+.story-hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(198, 166, 107, 0.07);
+    pointer-events: none;
+}
+
+.story-hero::after {
+    content: "✦";
+    position: absolute;
+    right: 45px;
+    top: 30px;
+
+    color: rgba(198, 166, 107, 0.12);
+    font-size: 45px;
+}
+
+/* =========================================
+   COVER
+========================================= */
+
+.story-cover-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 410px;
+
+    overflow: hidden;
+
+    background: #171614;
+    border: 1px solid var(--story-border);
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.story-cover {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+.story-cover-container:hover .story-cover {
+    transform: scale(1.04);
+}
+
+.story-cover-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.4),
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.story-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.story-category {
+    display: inline-block;
+
+    margin-bottom: 22px;
+    padding: 8px 14px;
+
+    border: 1px solid rgba(198, 166, 107, 0.35);
+
+    color: var(--story-gold);
+    background: rgba(198, 166, 107, 0.07);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.story-hero-content h1 {
+    margin: 0 0 20px;
+
+    color: var(--story-gold-light);
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: normal;
+    line-height: 1.12;
+    letter-spacing: -1px;
+}
+
+.story-subtitle {
+    max-width: 600px;
+    margin: 0 0 25px;
+
+    color: var(--story-muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.story-metadata {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #8e8678;
+    font-size: 12px;
+}
+
+.metadata-separator {
+    color: var(--story-gold);
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 35px;
+}
+
+.story-primary-button,
+.story-secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 48px;
+    padding: 0 24px;
+
+    border-radius: 2px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.story-primary-button {
+    background: var(--story-gold);
+    border: 1px solid var(--story-gold);
+
+    color: #171614;
+}
+
+.story-primary-button:hover {
+    background: var(--story-gold-light);
+    border-color: var(--story-gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(198, 166, 107, 0.15);
+}
+
+.story-secondary-button {
+    background: transparent;
+    border: 1px solid var(--story-border);
+
+    color: var(--story-gold-light);
+}
+
+.story-secondary-button:hover {
+    background: rgba(198, 166, 107, 0.09);
+    border-color: var(--story-gold-muted);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.story-information,
+.story-chapters-section {
+    margin-top: 95px;
+}
+
+.story-section-heading {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+
+    color: var(--story-gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.story-section-heading h2 {
+    margin: 0;
+
+    color: var(--story-gold-light);
+    font-size: 35px;
+    font-weight: normal;
+}
+
+.story-section-heading > p {
+    margin-top: 14px;
+
+    color: var(--story-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.story-description-container {
+    position: relative;
+
+    padding: 35px 40px;
+
+    background: var(--story-surface);
+    border: 1px solid var(--story-border);
+    border-left: 2px solid var(--story-gold-muted);
+}
+
+.story-description {
+    color: #c1b8a8;
+    font-size: 15px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.story-description p:first-child {
+    margin-top: 0;
+}
+
+.story-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.story-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-top: 22px;
+}
+
+.story-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 25px;
+
+    background: #211f1b;
+    border: 1px solid var(--story-border);
+
+    color: var(--story-gold-light);
+    font-size: 17px;
+
+    transition: all 0.25s ease;
+}
+
+.story-detail-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--story-gold-muted);
+    background: #29251f;
+}
+
+.detail-label {
+    color: var(--story-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   CHAPTERS
+========================================= */
+
+.story-chapters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.chapter-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 25px 28px;
+
+    background: #211f1b;
+    border: 1px solid var(--story-border);
+
+    transition: all 0.25s ease;
+}
+
+.chapter-card:hover {
+    transform: translateX(5px);
+    background: #29251f;
+    border-color: var(--story-gold-muted);
+}
+
+.chapter-information {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    min-width: 0;
+}
+
+.chapter-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--story-border);
+    background: rgba(198, 166, 107, 0.07);
+
+    color: var(--story-gold);
+    font-size: 13px;
+}
+
+.chapter-text {
+    min-width: 0;
+}
+
+.chapter-text h3 {
+    margin: 0 0 8px;
+
+    color: var(--story-gold-light);
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.chapter-text p {
+    margin: 0;
+
+    color: var(--story-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.chapter-open-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    padding: 12px 19px;
+
+    border: 1px solid var(--story-border);
+    background: transparent;
+
+    color: var(--story-gold-light);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transition: all 0.25s ease;
+}
+
+.chapter-open-button:hover {
+    background: var(--story-gold);
+    border-color: var(--story-gold);
+    color: #171614;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.story-loading {
+    padding: 45px 20px;
+
+    background: var(--story-surface);
+    border: 1px dashed var(--story-border);
+
+    color: var(--story-muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.story-empty {
+    padding: 50px 25px;
+
+    background: var(--story-surface);
+    border: 1px dashed var(--story-border);
+
+    text-align: center;
+}
+
+.story-empty h3 {
+    margin-bottom: 12px;
+
+    color: var(--story-gold-light);
+    font-weight: normal;
+}
+
+.story-empty p {
+    color: var(--story-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.story-page .story-error {
+    padding: 60px 25px;
+    margin-top: 30px;
+
+    background: var(--story-surface);
+    border: 1px solid var(--story-border);
+
+    text-align: center;
+}
+
+.story-page .story-error h2 {
+    margin-bottom: 15px;
+
+    color: var(--story-gold-light);
+    font-weight: normal;
+}
+
+.story-page .story-error p {
+    margin-bottom: 25px;
+
+    color: var(--story-muted);
+    line-height: 1.8;
+}
+
+.story-page .story-error a {
+    display: inline-block;
+    padding: 13px 22px;
+
+    background: var(--story-gold);
+    color: #171614;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.story-page .hidden {
+    display: none !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.story-page .site-footer {
+    margin-top: 60px;
+    padding: 55px 8% 25px;
+
+    background: #11110f;
+    border-top: 1px solid var(--story-border);
+}
+
+.story-page .footer-content {
+    text-align: center;
+}
+
+.story-page .footer-logo {
+    display: block;
+    margin-bottom: 15px;
+
+    color: var(--story-gold);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.story-page .footer-content p {
+    color: var(--story-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.story-page .footer-content > a {
+    display: inline-block;
+    margin-top: 12px;
+
+    color: var(--story-gold-muted);
+    font-size: 12px;
+}
+
+.story-page .footer-content > a:hover {
+    color: var(--story-gold-light);
+}
+
+.story-page .footer-bottom {
+    margin-top: 35px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--story-border);
+
+    color: #716b60;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes storyFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.story-page .story-hero {
+    animation: storyFadeIn 0.7s ease both;
+}
+
+.story-page .story-information {
+    animation: storyFadeIn 0.7s 0.1s ease both;
+}
+
+.story-page .story-details {
+    animation: storyFadeIn 0.7s 0.2s ease both;
+}
+
+.story-page .story-chapters-section {
+    animation: storyFadeIn 0.7s 0.3s ease both;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .story-page .site-header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+    }
+
+    .story-hero {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 35px;
+        padding: 35px;
+    }
+
+    .story-cover-container {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .story-page .site-header {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .story-page .site-logo {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .story-page .main-navigation {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .story-page .main-navigation a {
+        font-size: 12px;
+    }
+
+    .story-container {
+        width: 92%;
+        padding-top: 22px;
+    }
+
+    .story-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .story-cover-container {
+        width: min(100%, 290px);
+        height: 350px;
+        margin: 0 auto;
+    }
+
+    .story-hero-content h1 {
+        font-size: 36px;
+    }
+
+    .story-actions {
+        flex-direction: column;
+    }
+
+    .story-primary-button,
+    .story-secondary-button {
+        width: 100%;
+    }
+
+    .story-information,
+    .story-chapters-section {
+        margin-top: 65px;
+    }
+
+    .story-section-heading h2 {
+        font-size: 29px;
+    }
+
+    .story-description-container {
+        padding: 25px;
+    }
+
+    .story-details {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .chapter-open-button {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-page *,
+    .story-page *::before,
+    .story-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* =========================================
+   STORY ARCS
+========================================= */
+
+.story-arc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 38px;
+}
+
+.story-arc-heading {
+    padding: 20px 24px;
+    margin-bottom: 5px;
+
+    background: rgba(198, 166, 107, 0.045);
+    border-left: 2px solid var(--story-gold-muted);
+}
+
+.story-arc-heading h3 {
+    margin: 0 0 8px;
+
+    color: var(--story-gold-light);
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.story-arc-heading p {
+    margin: 0;
+
+    color: var(--story-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+    .story-arc-heading {
+        padding: 17px;
+    }
+}

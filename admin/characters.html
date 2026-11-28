@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Book of Relics | Character Studio</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .character-studio {
+            display: grid;
+            grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .character-panel {
+            background: rgba(25, 24, 22, .88);
+            border: 1px solid rgba(198,166,107,.22);
+            border-radius: 10px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .character-panel h3 {
+            color: #d7bd8c;
+            margin: 0 0 18px;
+        }
+
+        .character-entry {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px;
+            border: 1px solid rgba(198,166,107,.14);
+            border-radius: 7px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .character-entry:hover,
+        .character-entry.active {
+            background: rgba(198,166,107,.10);
+            border-color: rgba(198,166,107,.55);
+        }
+
+        .character-entry img {
+            width: 52px;
+            height: 62px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #171716;
+        }
+
+        .character-entry-info {
+            min-width: 0;
+        }
+
+        .character-entry-info strong {
+            display: block;
+            color: #ded4c1;
+            overflow-wrap: anywhere;
+        }
+
+        .character-entry-info small {
+            display: block;
+            color: #938879;
+            margin-top: 5px;
+        }
+
+        .character-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .character-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid rgba(198,166,107,.2);
+            margin-bottom: 22px;
+        }
+
+        .character-tab {
+            background: transparent;
+            color: #a99c87;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            padding: 12px 16px;
+            cursor: pointer;
+        }
+
+        .character-tab.active {
+            color: #d7bd8c;
+            border-bottom-color: #c6a66b;
+        }
+
+        .character-section[hidden],
+        .character-form[hidden] {
+            display: none !important;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 15px;
+        }
+
+        .character-item {
+            background: #211f1b;
+            border: 1px solid rgba(198,166,107,.18);
+            border-radius: 8px;
+            padding: 12px;
+            min-width: 0;
+        }
+
+        .character-item img {
+            width: 100%;
+            height: 175px;
+            object-fit: contain;
+            background: #171716;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .character-item h4 {
+            color: #ded4c1;
+            margin: 0 0 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .character-item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .character-item-actions button {
+            flex: 1;
+            min-width: 65px;
+        }
+
+        .character-form {
+            background: rgba(16,16,15,.55);
+            border: 1px solid rgba(198,166,107,.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 22px;
+        }
+
+        .character-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 16px;
+        }
+
+        .character-field {
+            min-width: 0;
+        }
+
+        .character-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .character-field label {
+            display: block;
+            color: #c6a66b;
+            margin-bottom: 8px;
+        }
+
+        .character-field input,
+        .character-field textarea,
+        .character-field select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .character-image-preview {
+            margin-top: 12px;
+        }
+
+        .character-image-preview img {
+            max-width: 220px;
+            max-height: 240px;
+            object-fit: contain;
+            display: block;
+            border: 1px solid rgba(198,166,107,.3);
+            border-radius: 6px;
+        }
+
+        .character-image-preview small {
+            display: block;
+            color: #938879;
+            margin-top: 8px;
+        }
+
+        .character-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .character-empty {
+            color: #938879;
+            text-align: center;
+            padding: 30px 15px;
+            border: 1px dashed rgba(198,166,107,.22);
+            border-radius: 8px;
+        }
+
+        .character-message {
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .character-studio {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .character-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .character-field.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard">
+
+<aside class="admin-sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-symbol">✦</div>
+        <h2>THE BOOK<br>OF RELICS</h2>
+        <span>ARCHIVO PRIVADO</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <nav class="sidebar-navigation">
+        <span class="sidebar-label">GENERAL</span>
+        <a href="./index.html" class="sidebar-link"><span>⌂</span> Dashboard</a>
+
+        <span class="sidebar-label">BIBLIOTECA</span>
+        <a href="./stories.html" class="sidebar-link"><span>▤</span> Historias</a>
+        <a href="./arcs.html" class="sidebar-link"><span>◈</span> Arcos argumentales</a>
+        <a href="./chapters.html" class="sidebar-link"><span>▧</span> Capítulos</a>
+
+        <span class="sidebar-label">CONTENIDO</span>
+        <a href="./characters.html" class="sidebar-link active"><span>♙</span> Personajes</a>
+        <a href="./assets.html" class="sidebar-link"><span>✧</span> Recursos</a>
+        <a href="./editor.html" class="sidebar-link"><span>✎</span> Editor narrativo</a>
+
+        <div class="sidebar-divider"></div>
+        <a href="./settings.html" class="sidebar-link"><span>⚙</span> Configuración</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span>✦</span>
+        <p>Un archivo de historias<br>que no deberían existir.</p>
+        <small>THE BOOK OF RELICS · 2026</small>
+    </div>
+</aside>
+
+<main class="admin-main">
+
+    <header class="admin-topbar">
+        <div>
+            <span class="topbar-location">ARCHIVO / CONTENIDO</span>
+            <h1>Character Studio</h1>
+        </div>
+
+        <div class="admin-user">
+            <span class="user-status"></span>
+            <span>ADMINISTRADOR</span>
+        </div>
+    </header>
+
+    <section class="dashboard-welcome">
+        <span class="section-eyebrow">SISTEMA DE PERSONAJES</span>
+        <h2>Las figuras del archivo.</h2>
+        <p>
+            Diseña y administra personajes, apariencias y expresiones.
+            Cada figura puede habitar diferentes historias y universos.
+        </p>
+    </section>
+
+    <div id="character-message" class="story-message character-message"></div>
+
+    <section class="character-studio">
+
+        <!-- ARCHIVO DE PERSONAJES -->
+        <aside class="character-panel">
+            <div class="character-toolbar">
+                <h3>Personajes</h3>
+                <button type="button" class="archive-button" id="new-character-button">
+                    + Crear
+                </button>
+            </div>
+
+            <div id="character-list">
+                <div class="character-empty">Consultando registros...</div>
+            </div>
+        </aside>
+
+        <!-- EDITOR DEL PERSONAJE -->
+        <section class="character-panel">
+
+            <div id="character-welcome">
+                <span class="section-eyebrow">CHARACTER STUDIO</span>
+                <h2>Selecciona una figura</h2>
+                <p>Escoge un personaje del archivo o crea uno nuevo.</p>
+            </div>
+
+            <div id="character-workspace" hidden>
+
+                <div class="character-toolbar">
+                    <div>
+                        <span class="section-eyebrow">PERSONAJE SELECCIONADO</span>
+                        <h2 id="selected-character-name">Personaje</h2>
+                    </div>
+
+                    <div class="character-item-actions">
+                        <button type="button" class="archive-button secondary" id="edit-character-button">
+                            Editar ficha
+                        </button>
+                        <button type="button" class="archive-button danger" id="delete-character-button">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="character-tabs">
+                    <button type="button" class="character-tab active" data-tab="appearances">
+                        Apariencias
+                    </button>
+                    <button type="button" class="character-tab" data-tab="expressions">
+                        Expresiones
+                    </button>
+                </div>
+
+                <!-- APARIENCIAS -->
+                <section id="appearances-section" class="character-section">
+
+                    <div class="character-toolbar">
+                        <div>
+                            <h3>Apariencias</h3>
+                            <p>Atuendos, formas y variantes del personaje.</p>
+                        </div>
+
+                        <button type="button" class="archive-button" id="new-appearance-button">
+                            + Nueva apariencia
+                        </button>
+                    </div>
+
+                    <div id="appearance-list" class="character-grid">
+                        <div class="character-empty">Selecciona un personaje.</div>
+                    </div>
+
+                    <form id="appearance-form" class="character-form" hidden>
+                        <h3 id="appearance-form-title">Nueva apariencia</h3>
+
+                        <input type="hidden" id="appearance-id">
+                        <input type="hidden" id="appearance-current-image">
+
+                        <div class="character-form-grid">
+                            <div class="character-field full">
+                                <label for="appearance-name">Nombre</label>
+                                <input id="appearance-name" type="text" required placeholder="Ej. Atuendo de combate">
+                            </div>
+
+                            <div class="character-field full">
+                                <label for="appearance-description">Descripción</label>
+                                <textarea id="appearance-description" rows="3" placeholder="Describe esta apariencia..."></textarea>
+                            </div>
+
+                            <div class="character-field full">
+                                <label for="appearance-image">Imagen de referencia (opcional)</label>
+                                <input id="appearance-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                                <div id="appearance-image-preview" class="character-image-preview"></div>
+                            </div>
+                        </div>
+
+                        <div class="character-form-actions">
+                            <button type="button" class="archive-button secondary" id="cancel-appearance-button">Cancelar</button>
+                            <button type="submit" class="archive-button" id="save-appearance-button">Guardar apariencia</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- EXPRESIONES -->
+                <section id="expressions-section" class="character-section" hidden>
+
+                    <div class="character-toolbar">
+                        <div>
+                            <h3>Expresiones</h3>
+                            <p>Selecciona una apariencia para gestionar sus expresiones.</p>
+                        </div>
+                    </div>
+
+                    <div class="character-field">
+                        <label for="expression-appearance-select">Apariencia</label>
+                        <select id="expression-appearance-select">
+                            <option value="">Selecciona una apariencia</option>
+                        </select>
+                    </div>
+
+                    <div class="character-toolbar" style="margin-top:22px">
+                        <h3>Galería de expresiones</h3>
+                        <button type="button" class="archive-button" id="new-expression-button" disabled>
+                            + Nueva expresión
+                        </button>
+                    </div>
+
+                    <div id="expression-list" class="character-grid">
+                        <div class="character-empty">Selecciona una apariencia.</div>
+                    </div>
+
+                    <form id="expression-form" class="character-form" hidden>
+                        <h3 id="expression-form-title">Nueva expresión</h3>
+
+                        <input type="hidden" id="expression-id">
+                        <input type="hidden" id="expression-current-image">
+
+                        <div class="character-form-grid">
+                            <div class="character-field full">
+                                <label for="expression-name">Nombre de la expresión</label>
+                                <input id="expression-name" type="text" required placeholder="Ej. Neutral, Sonrisa, Enfadado...">
+                            </div>
+
+                            <div class="character-field full">
+                                <label for="expression-image">Imagen de la expresión</label>
+                                <input id="expression-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required>
+                                <div id="expression-image-preview" class="character-image-preview"></div>
+                            </div>
+                        </div>
+
+                        <div class="character-form-actions">
+                            <button type="button" class="archive-button secondary" id="cancel-expression-button">Cancelar</button>
+                            <button type="submit" class="archive-button" id="save-expression-button">Guardar expresión</button>
+                        </div>
+                    </form>
+                </section>
+
+            </div>
+        </section>
+
+    </section>
+
+    <!-- FICHA DEL PERSONAJE -->
+    <section id="character-form-section" class="character-panel" hidden style="margin-top:24px">
+        <h2 id="character-form-title">Nuevo personaje</h2>
+
+        <form id="character-form">
+            <input type="hidden" id="character-id">
+            <input type="hidden" id="character-current-portrait">
+
+            <div class="character-form-grid">
+                <div class="character-field">
+                    <label for="character-name">Nombre</label>
+                    <input type="text" id="character-name" required>
+                </div>
+
+                <div class="character-field">
+                    <label for="character-stories">Historias relacionadas</label>
+                    <select id="character-stories" multiple size="5" required></select>
+                    <small>Mantén pulsada Ctrl para seleccionar varias historias.</small>
+                </div>
+
+                <div class="character-field full">
+                    <label for="character-description">Biografía y descripción</label>
+                    <textarea id="character-description" rows="6"></textarea>
+                </div>
+
+                <div class="character-field full">
+                    <label for="character-portrait">Retrato principal</label>
+                    <input type="file" id="character-portrait" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <div id="character-upload-preview" class="character-image-preview"></div>
+                </div>
+            </div>
+
+            <div class="character-form-actions">
+                <button type="button" class="archive-button secondary" id="cancel-character-button">Cancelar</button>
+                <button type="submit" class="archive-button" id="save-character-button">Guardar personaje</button>
+            </div>
+        </form>
+    </section>
+
+    <footer class="admin-footer">
+        THE BOOK OF RELICS · CHARACTER STUDIO
+    </footer>
+
+</main>
+
+<script type="module" src="../js/admin/characters.js"></script>
+
+</body>
+</html>

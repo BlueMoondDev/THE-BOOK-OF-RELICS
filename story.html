@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Book of Relics | Historia</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/library.css">
+    <link rel="stylesheet" href="css/story.css">
+</head>
+
+<body class="story-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a href="index.html" class="site-logo">
+            <span class="logo-icon">✦</span>
+            <span>The Book of Relics</span>
+        </a>
+
+        <nav class="main-navigation">
+            <a href="index.html">Inicio</a>
+            <a href="library.html">Biblioteca</a>
+            <a href="about.html">Acerca de</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-toggle">
+                ◐
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="story-container">
+
+        <!-- BACK BUTTON -->
+        <div class="story-navigation">
+            <a href="library.html" class="back-to-library">
+                ← Volver a la biblioteca
+            </a>
+        </div>
+
+
+        <!-- STORY HERO -->
+        <section class="story-hero">
+
+            <div class="story-cover-container">
+
+                <img
+                    id="story-cover"
+                    class="story-cover"
+                    src=""
+                    alt="Portada de la historia"
+                >
+
+                <div class="story-cover-overlay"></div>
+
+            </div>
+
+
+            <div class="story-hero-content">
+
+                <span id="story-category" class="story-category">
+                    Historia
+                </span>
+
+                <h1 id="story-title">
+                    Cargando historia...
+                </h1>
+
+                <p id="story-subtitle" class="story-subtitle"></p>
+
+                <div class="story-metadata">
+
+                    <span id="story-author">
+                        Autor desconocido
+                    </span>
+
+                    <span class="metadata-separator">•</span>
+
+                    <span id="story-status">
+                        Estado desconocido
+                    </span>
+
+                </div>
+
+                <div class="story-actions">
+
+                    <a
+                        href="#story-chapters"
+                        id="story-read-button"
+                        class="story-primary-button"
+                    >
+                        Explorar capítulos
+                    </a>
+
+                    <button
+                        id="story-favorite-button"
+                        class="story-secondary-button"
+                        type="button"
+                    >
+                        ♡ Favoritos
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STORY INFORMATION -->
+        <section class="story-information">
+
+            <div class="story-section-heading">
+
+                <span class="section-eyebrow">
+                    THE CHRONICLES
+                </span>
+
+                <h2>Sobre esta historia</h2>
+
+            </div>
+
+
+            <div class="story-description-container">
+
+                <div
+                    id="story-description"
+                    class="story-description"
+                >
+                    <p>Cargando descripción...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STORY DETAILS -->
+        <section class="story-details">
+
+            <div class="story-detail-card">
+
+                <span class="detail-label">Género</span>
+                <span id="story-genre">—</span>
+
+            </div>
+
+            <div class="story-detail-card">
+
+                <span class="detail-label">Capítulos</span>
+                <span id="story-chapter-count">—</span>
+
+            </div>
+
+            <div class="story-detail-card">
+
+                <span class="detail-label">Publicación</span>
+                <span id="story-date">—</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAPTERS -->
+        <section id="story-chapters" class="story-chapters-section">
+
+            <div class="story-section-heading">
+
+                <span class="section-eyebrow">
+                    THE JOURNEY BEGINS
+                </span>
+
+                <h2>Capítulos</h2>
+
+                <p>
+                    Cada página es un nuevo fragmento de esta historia.
+                </p>
+
+            </div>
+
+
+            <div id="story-chapters-list" class="story-chapters-list">
+
+                <div class="story-loading">
+                    Preparando capítulos...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERROR / EMPTY STATE -->
+        <section id="story-error" class="story-error hidden">
+
+            <h2>Historia no encontrada</h2>
+
+            <p>
+                Parece que esta historia no existe o ya no está disponible.
+            </p>
+
+            <a href="library.html">
+                Volver a la biblioteca
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <span class="footer-logo">
+                ✦ The Book of Relics
+            </span>
+
+            <p>
+                Every relic holds a story. Every story leaves a mark.
+            </p>
+
+            <a href="about.html">Acerca del proyecto</a>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 The Book of Relics
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script type="module" src="js/story.js"></script>
+
+</body>
+</html>

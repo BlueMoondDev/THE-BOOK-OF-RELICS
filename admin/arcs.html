@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Book of Relics | Arcos argumentales</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body class="admin-dashboard">
+
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-symbol">✦</div>
+            <h2>THE BOOK<br>OF RELICS</h2>
+            <span>ARCHIVO PRIVADO</span>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="sidebar-navigation">
+            <span class="sidebar-label">GENERAL</span>
+
+            <a href="./index.html" class="sidebar-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <span class="sidebar-label">BIBLIOTECA</span>
+
+            <a href="./stories.html" class="sidebar-link">
+                <span>▤</span> Historias
+            </a>
+
+            <a href="./arcs.html" class="sidebar-link active">
+                <span>◈</span> Arcos argumentales
+            </a>
+
+            <a href="./chapters.html" class="sidebar-link">
+                <span>▧</span> Capítulos
+            </a>
+
+            <span class="sidebar-label">CONTENIDO</span>
+
+            <a href="./characters.html" class="sidebar-link">
+                <span>♙</span> Personajes
+            </a>
+
+            <a href="./assets.html" class="sidebar-link">
+                <span>✧</span> Recursos
+            </a>
+
+            <a href="./editor.html" class="sidebar-link">
+                <span>✎</span> Editor narrativo
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="./settings.html" class="sidebar-link">
+                <span>⚙</span> Configuración
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>✦</span>
+            <p>Un archivo de historias<br>que no deberían existir.</p>
+            <small>THE BOOK OF RELICS · 2026</small>
+        </div>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <span class="topbar-location">ARCHIVO / BIBLIOTECA / ESTRUCTURA</span>
+                <h1>Arcos argumentales</h1>
+            </div>
+
+            <div class="admin-user">
+                <span class="user-status"></span>
+                <span>ADMINISTRADOR</span>
+            </div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <span class="section-eyebrow">ESTRUCTURA NARRATIVA</span>
+            <h2>Los caminos de cada historia.</h2>
+            <p>
+                Organiza los grandes acontecimientos de tus relatos.
+                Cada arco argumental representa una etapa dentro
+                de una historia.
+            </p>
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">BIBLIOTECA PRIVADA</span>
+                    <h2>Arcos registrados</h2>
+                </div>
+
+                <button id="new-arc-button" class="archive-button">
+                    + Nuevo arco
+                </button>
+            </div>
+
+            <div id="arc-message" class="story-message"></div>
+
+            <div id="arc-list" class="story-list">
+                <p class="empty-message">Consultando los registros...</p>
+            </div>
+
+        </section>
+
+        <section id="arc-form-section" class="story-form-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">NUEVO REGISTRO</span>
+                    <h2 id="arc-form-title">Inscribir un arco argumental</h2>
+                </div>
+            </div>
+
+            <form id="arc-form">
+
+                <input type="hidden" id="arc-id">
+
+                <div class="story-form-grid">
+
+                    <div class="story-field">
+                        <label for="arc-title">Título del arco</label>
+                        <input
+                            type="text"
+                            id="arc-title"
+                            placeholder="Ej. El despertar"
+                            required
+                        >
+                    </div>
+
+                    <div class="story-field">
+                        <label for="arc-story">Historia correspondiente</label>
+                        <select id="arc-story" required>
+                            <option value="">Cargando historias...</option>
+                        </select>
+                    </div>
+
+                    <div class="story-field full-width">
+                        <label for="arc-description">Descripción</label>
+                        <textarea
+                            id="arc-description"
+                            rows="5"
+                            placeholder="Describe los acontecimientos de este arco..."
+                        ></textarea>
+                    </div>
+
+                    <div class="story-field">
+                        <label for="arc-order">Orden del arco</label>
+                        <input
+                            type="number"
+                            id="arc-order"
+                            min="0"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="story-form-actions">
+                    <button
+                        type="button"
+                        id="cancel-arc-button"
+                        class="archive-button secondary"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="archive-button">
+                        Guardar arco
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="admin-footer">
+            THE BOOK OF RELICS · ARCHIVO PRIVADO
+        </footer>
+
+    </main>
+
+    <script type="module" src="../js/admin/arcs.js"></script>
+
+</body>
+</html>

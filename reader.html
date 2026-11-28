@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Book of Relics | Lectura</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/reader.css">
+</head>
+
+<body class="reader-page">
+
+    <main class="reader">
+
+        <!-- ESCENARIO -->
+        <section class="reader-stage" id="reader-stage">
+
+            <div class="reader-background" id="reader-background"></div>
+
+            <div class="reader-characters" id="reader-characters"></div>
+
+            <!-- TÍTULO DE CAPÍTULO -->
+<div class="reader-chapter-intro" id="chapter-intro">
+    <span>THE BOOK OF RELICS</span>
+    <h1 id="chapter-title">Cargando capítulo...</h1>
+
+    <div class="reader-end-actions hidden" id="reader-end-actions">
+        <a href="#" id="reader-back-story" class="reader-end-button">
+            VOLVER A LA HISTORIA
+        </a>
+
+        <a href="index.html" class="reader-end-button secondary">
+            VOLVER AL INICIO
+        </a>
+    </div>
+</div>
+
+            <!-- CUADRO DE TEXTO -->
+            <div class="reader-dialogue hidden" id="dialogue-box">
+
+                <div class="dialogue-name" id="dialogue-name"></div>
+
+                <div class="dialogue-text" id="dialogue-text"></div>
+
+                <div class="dialogue-indicator">▼</div>
+
+            </div>
+
+            <!-- NARRACIÓN -->
+            <div class="reader-narration hidden" id="narration-box">
+                <p id="narration-text"></p>
+            </div>
+
+            <!-- CARGA / ERRORES -->
+            <div class="reader-loading" id="reader-loading">
+                Preparando los archivos...
+            </div>
+
+        </section>
+
+        <!-- CONTROLES -->
+        <footer class="reader-controls">
+
+            <a href="index.html" class="reader-exit">
+                SALIR
+            </a>
+
+            <div class="reader-progress">
+                <span id="reader-progress-text">0 / 0</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="reader-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="reader-buttons">
+
+                <button id="reader-previous" title="Anterior">
+                    ◀
+                </button>
+
+                <button id="reader-auto" title="Autolectura">
+                    AUTO
+                </button>
+
+                <button id="reader-next" title="Siguiente">
+                    ▶
+                </button>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+    <script type="module" src="js/reader.js"></script>
+
+</body>
+</html>
