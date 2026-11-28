@@ -1,0 +1,231 @@
+
+/* =========================================
+   THE BOOK OF RELICS
+   GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    /* COLORES */
+    --global-bg: #171614;
+    --global-bg-soft: #201e1a;
+    --global-surface: #26231e;
+
+    --global-gold: #c6a66b;
+    --global-gold-light: #dfc58e;
+    --global-gold-muted: #88734e;
+
+    --global-text: #e8e2d6;
+    --global-text-muted: #aaa294;
+
+    --global-border: rgba(198, 166, 107, 0.18);
+
+    /* TIPOGRAFÍA */
+    --font-heading: Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", Arial, sans-serif;
+
+    /* TAMAÑOS */
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 19px;
+
+    --heading-sm: 22px;
+    --heading-md: 30px;
+    --heading-lg: 42px;
+    --heading-xl: 58px;
+
+    /* ESPACIADO */
+    --line-body: 1.75;
+    --line-heading: 1.2;
+
+    /* TRANSICIONES */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--global-bg);
+    color: var(--global-text);
+
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--line-body);
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* TÍTULOS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+
+    color: var(--global-gold-light);
+
+    font-family: var(--font-heading);
+    font-weight: normal;
+    line-height: var(--line-heading);
+}
+
+h1 {
+    font-size: var(--heading-xl);
+}
+
+h2 {
+    font-size: var(--heading-lg);
+}
+
+h3 {
+    font-size: var(--heading-md);
+}
+
+h4 {
+    font-size: var(--heading-sm);
+}
+
+/* TEXTO */
+
+p {
+    margin-top: 0;
+    margin-bottom: 1em;
+    color: var(--global-text);
+}
+
+small {
+    font-size: var(--text-sm);
+    color: var(--global-text-muted);
+}
+
+strong,
+b {
+    color: var(--global-gold-light);
+    font-weight: 600;
+}
+
+em,
+i {
+    color: inherit;
+}
+
+/* ENLACES */
+
+a {
+    color: var(--global-gold);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--global-gold-light);
+}
+
+/* BOTONES */
+
+button {
+    color: var(--global-text);
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* FORMULARIOS */
+
+input,
+textarea,
+select {
+    color: var(--global-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--global-text-muted);
+    opacity: 0.7;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline-color: var(--global-gold);
+}
+
+/* SELECCIÓN DE TEXTO */
+
+::selection {
+    background: rgba(198, 166, 107, 0.35);
+    color: #fff;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--global-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #514633;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--global-gold-muted);
+}
+
+/* ELEMENTOS GENERALES */
+
+img {
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    body {
+        font-size: 15px;
+    }
+}
